@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaLearn • Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-body">
+
+  <!-- Animated background -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <main class="auth-wrapper" style="max-width: 560px;">
+    <section class="auth-card" style="grid-column: 1 / -1;">
+      <header class="card-head">
+        <div class="logo-tile mobile-logo" style="display:grid;">NL</div>
+        <h1>Your profile</h1>
+        <p class="subtitle">Fetched live from <code>GET /api/auth/me</code></p>
+      </header>
+
+      <div class="alert" id="alert" hidden></div>
+
+      <div class="profile" id="profile" hidden>
+        <div class="avatar" id="avatar">?</div>
+        <ul class="profile-list">
+          <li><span>Name</span><strong id="p-name">—</strong></li>
+          <li><span>Email</span><strong id="p-email">—</strong></li>
+          <li><span>User ID</span><strong id="p-id" class="mono">—</strong></li>
+          <li><span>Member since</span><strong id="p-created">—</strong></li>
+        </ul>
+      </div>
+
+      <!-- Loading skeleton -->
+      <div class="profile" id="skeleton">
+        <div class="avatar" style="background:rgba(255,255,255,.08); color:transparent; animation:pulse 1.4s infinite;">.</div>
+        <ul class="profile-list" style="opacity:.6;">
+          <li style="justify-content:center;"><span style="color:var(--faint);">Loading profile…</span></li>
+          <li><span>Name</span><strong class="sk"></strong></li>
+          <li><span>Email</span><strong class="sk"></strong></li>
+          <li><span>User ID</span><strong class="sk"></strong></li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-logout" id="logout-btn" type="button">
+          <span>Log out</span><span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <footer class="auth-footer">
+        <span class="dot"></span>
+        Session active
+      </footer>
+    </section>
+  </main>
+
+  <style>
+    .sk {
+      display: inline-block;
+      width: 110px; height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.2), rgba(255,255,255,.08));
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+  </style>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

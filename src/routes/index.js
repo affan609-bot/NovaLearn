@@ -1,0 +1,12 @@
+import { Router } from "express";
+import authRoutes from "./authRoutes.js";
+
+const router = Router();
+
+router.get("/health", (req, res) => {
+  res.status(200).json({ status: "true", message: "API is running" });
+});
+
+router.use("/auth", authRoutes);
+
+export default router;

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaLearn • Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-body">
+
+  <!-- Animated background -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <main class="auth-wrapper">
+
+    <!-- Left: brand panel (desktop only) -->
+    <aside class="brand-panel">
+      <div class="brand-mark">
+        <div class="logo-tile">NL</div>
+        <span class="brand-name">NovaLearn</span>
+      </div>
+
+      <div class="brand-copy">
+        <h2>Learn smarter.<br />Ship faster.</h2>
+        <p>Join thousands of students building real projects with mentor-led classes.</p>
+      </div>
+
+      <ul class="feature-list">
+        <li><span class="tick">✓</span> Live interactive sessions</li>
+        <li><span class="tick">✓</span> Hands-on project reviews</li>
+        <li><span class="tick">✓</span> Verified certificates</li>
+      </ul>
+
+      <div class="brand-foot">
+        <div class="stack">
+          <span class="chip">A</span><span class="chip">B</span><span class="chip">C</span>
+          <span class="stack-text">12k+ learners online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right: auth card -->
+    <section class="auth-card">
+      <header class="card-head">
+        <div class="logo-tile mobile-logo">NL</div>
+        <h1 id="card-title">Welcome back</h1>
+        <p class="subtitle" id="subtitle">Sign in to continue to NovaLearn</p>
+      </header>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist">
+        <span class="tabs-glider" aria-hidden="true"></span>
+        <button class="tab is-active" id="tab-login" role="tab" aria-selected="true" type="button">Login</button>
+        <button class="tab" id="tab-signup" role="tab" aria-selected="false" type="button">Sign up</button>
+      </div>
+
+      <!-- Alert -->
+      <div class="alert" id="alert" hidden></div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="form" novalidate>
+        <div class="field">
+          <input type="email" id="login-email" name="email" placeholder=" " autocomplete="email" required />
+          <label for="login-email">Email address</label>
+          <span class="underline"></span>
+        </div>
+
+        <div class="field">
+          <input type="password" id="login-password" name="password" placeholder=" " autocomplete="current-password" required minlength="6" />
+          <label for="login-password">Password</label>
+          <span class="underline"></span>
+          <button type="button" class="peek" data-target="login-password" aria-label="Show password">👁</button>
+        </div>
+
+        <div class="row-between">
+          <label class="check">
+            <input type="checkbox" checked />
+            <span>Remember me</span>
+          </label>
+          <a href="/forgot.html" class="link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="login-btn">
+          <span class="btn-label">Sign in</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <div class="divider"><span>or continue with</span></div>
+
+        <div class="oauth">
+          <button type="button" class="btn btn-ghost" disabled title="Coming soon">G&nbsp; Google</button>
+          <button type="button" class="btn btn-ghost" disabled title="Coming soon">⌘&nbsp; GitHub</button>
+        </div>
+      </form>
+
+      <!-- SIGNUP FORM (3 steps) -->
+      <form id="signup-form" class="form" hidden novalidate>
+
+        <!-- Step indicator -->
+        <ol class="steps" id="steps">
+          <li class="step is-active" data-step="1"><span>1</span>Email</li>
+          <li class="step" data-step="2"><span>2</span>Verify</li>
+          <li class="step" data-step="3"><span>3</span>Details</li>
+        </ol>
+
+        <!-- STEP 1: email -->
+        <div class="step-panel" id="panel-1">
+          <div class="field">
+            <input type="email" id="signup-email" name="email" placeholder=" " autocomplete="email" required />
+            <label for="signup-email">Email address</label>
+            <span class="underline"></span>
+          </div>
+
+          <p class="hint-line">We'll send you a 6-digit code — valid for <strong>30 seconds</strong>.</p>
+
+          <button type="submit" class="btn btn-primary" id="send-otp-btn">
+            <span class="btn-label">Send code</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- STEP 2: OTP -->
+        <div class="step-panel" id="panel-2" hidden>
+          <p class="otp-sent">
+            Code sent to <strong id="masked-email">—</strong>
+            <button type="button" class="link-btn" id="change-email">change</button>
+          </p>
+
+          <div class="otp-boxes" id="otp-boxes">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+          </div>
+
+          <p class="timer-line" id="timer-line">
+            <span class="ring" id="timer-ring"></span>
+            <span id="timer-text">Code expires in 30s</span>
+          </p>
+
+          <div class="resend-row">
+            <button type="button" class="btn btn-ghost" id="resend-btn" disabled>
+              Resend code <span id="resend-count"></span>
+            </button>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="verify-btn">
+            <span class="btn-label">Verify code</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- STEP 3: name + password -->
+        <div class="step-panel" id="panel-3" hidden>
+          <div class="field">
+            <input type="text" id="signup-name" name="name" placeholder=" " autocomplete="name" required minlength="2" />
+            <label for="signup-name">Full name</label>
+            <span class="underline"></span>
+          </div>
+
+          <div class="field">
+            <input type="password" id="signup-password" name="password" placeholder=" " autocomplete="new-password" required minlength="6" />
+            <label for="signup-password">Password</label>
+            <span class="underline"></span>
+            <button type="button" class="peek" data-target="signup-password" aria-label="Show password">👁</button>
+          </div>
+
+          <div class="strength">
+            <div class="meter"><span id="strength-bar"></span></div>
+            <small id="strength-text">Use 6+ characters with letters &amp; numbers</small>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="signup-btn">
+            <span class="btn-label">Create account</span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <p class="terms">By signing up you agree to our <a href="#" class="link">Terms</a> &amp; <a href="#" class="link">Privacy Policy</a>.</p>
+        </div>
+      </form>
+
+      <footer class="auth-footer">
+        <span class="dot"></span>
+        You're all set — welcome to NovaLearn
+      </footer>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

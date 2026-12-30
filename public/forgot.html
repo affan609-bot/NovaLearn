@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaLearn • Reset password</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-body">
+
+  <!-- Animated background -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <main class="auth-wrapper" style="max-width: 520px;">
+    <section class="auth-card" style="grid-column: 1 / -1;">
+      <header class="card-head">
+        <div class="logo-tile mobile-logo" style="display:grid;">NL</div>
+        <h1 id="card-title">Forgot password?</h1>
+        <p class="subtitle" id="subtitle">Enter your email and we'll send a code</p>
+      </header>
+
+      <!-- Alert -->
+      <div class="alert" id="alert" hidden></div>
+
+      <!-- STEP 1: email -->
+      <form class="form" id="forgot-form" novalidate>
+        <ol class="steps" id="steps">
+          <li class="step is-active" data-step="1"><span>1</span>Email</li>
+          <li class="step" data-step="2"><span>2</span>Verify</li>
+          <li class="step" data-step="3"><span>3</span>New password</li>
+        </ol>
+
+        <div class="step-panel" id="panel-1">
+          <div class="field">
+            <input type="email" id="fp-email" placeholder=" " autocomplete="email" required />
+            <label for="fp-email">Email address</label>
+            <span class="underline"></span>
+          </div>
+
+          <p class="hint-line">We'll email you a 6-digit code — valid for <strong>30 seconds</strong>.</p>
+
+          <button type="submit" class="btn btn-primary" id="send-btn">
+            <span class="btn-label">Send code</span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <p class="terms">Remembered it? <a href="/" class="link">Back to login</a></p>
+        </div>
+
+        <!-- STEP 2: OTP -->
+        <div class="step-panel" id="panel-2" hidden>
+          <p class="otp-sent">
+            Code sent to <strong id="masked-email">—</strong>
+            <button type="button" class="link-btn" id="change-email">change</button>
+          </p>
+
+          <div class="otp-boxes" id="otp-boxes">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+          </div>
+
+          <p class="timer-line" id="timer-line">
+            <span class="ring" id="timer-ring"></span>
+            <span id="timer-text">Code expires in 30s</span>
+          </p>
+
+          <div class="resend-row">
+            <button type="button" class="btn btn-ghost" id="resend-btn" disabled>
+              Resend code <span id="resend-count"></span>
+            </button>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="verify-btn">
+            <span class="btn-label">Verify code</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- STEP 3: new password -->
+        <div class="step-panel" id="panel-3" hidden>
+          <div class="field">
+            <input type="password" id="fp-password" placeholder=" " autocomplete="new-password" required minlength="6" />
+            <label for="fp-password">New password</label>
+            <span class="underline"></span>
+            <button type="button" class="peek" data-target="fp-password" aria-label="Show password">👁</button>
+          </div>
+
+          <div class="field">
+            <input type="password" id="fp-confirm" placeholder=" " autocomplete="new-password" required minlength="6" />
+            <label for="fp-confirm">Confirm password</label>
+            <span class="underline"></span>
+            <button type="button" class="peek" data-target="fp-confirm" aria-label="Show password">👁</button>
+          </div>
+
+          <div class="strength">
+            <div class="meter"><span id="strength-bar"></span></div>
+            <small id="strength-text">Use 6+ characters with letters &amp; numbers</small>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="reset-btn">
+            <span class="btn-label">Set new password</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </form>
+
+      <footer class="auth-footer">
+        <span class="dot"></span>
+        Need help? Contact support
+      </footer>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/forgot.js"></script>
+</body>
+</html>
