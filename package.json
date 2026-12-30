@@ -1,6 +1,19 @@
 {
+  "name": "novalearn",
+  "version": "1.0.0",
+  "description": "NovaLearn — auth API (OTP signup + reset password) with MVC architecture",
+  "main": "src/app.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch --watch-path=src src/app.js",
+    "build": "node -e \"console.log('build ok')\"",
+    "test": "node scripts/smokeTest.js"
+  },
   "dependencies": {
-    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
@@ -8,22 +21,12 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.6",
     "nodemailer": "^11.4.1",
-    "nodeman": "^1.1.2",
-    "nodemon": "^3.1.14",
     "uuid": "^14.0.3"
   },
-  "name": "novalearn",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/app.js",
-    "dev": "node --watch --watch-path=src src/app.js",
-    "test": "node scripts/smokeTest.js"
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "module"
+  "license": "ISC"
 }
