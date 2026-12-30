@@ -3,7 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 import helmet from "helmet";
-import connectDB from "./config/db.js";
+import { ensureDb } from "./config/db.js";
 import routes from "./routes/index.js";
 import { errorMiddleware, notFound } from "./middleware/middleware.js";
 
@@ -19,13 +19,16 @@ app.use(
   })
 );
 
-// Static frontend (HTML/CSS/JS)
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-app.use(express.static(path.join(__dirname, "..", "public")));
-
 // Body parsers
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true }));
+
+// DB connection (Vercel serverless me per-request, local me cached)
+app.use(ensureDb);
+
+// Static frontend (HTML/CSS/JS)
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+app.use(express.static(path.join(__dirname, "..", "public")));
 
 // API routes
 app.use("/api", routes);
@@ -34,15 +37,19 @@ app.use("/api", routes);
 app.use(notFound);
 app.use(errorMiddleware);
 
-const startServer = async () => {
-  await connectDB();
+// Local dev/prod me hi listen karo — Vercel (serverless) me nahi
+if (!process.env.VERCEL) {
+  const startServer = async () => {
+    const { connectDB } = await import("./config/db.js");
+    await connectDB();
 
-  const port = process.env.PORT || process.env.port || 5000;
-  app.listen(port, () => {
-    console.log(`Server running at http://localhost:${port}`);
-  });
-};
+    const port = process.env.PORT || process.env.port || 5000;
+    app.listen(port, () => {
+      console.log(`Server running at http://localhost:${port}`);
+    });
+  };
 
-startServer();
+  startServer();
+}
 
 export default app;
